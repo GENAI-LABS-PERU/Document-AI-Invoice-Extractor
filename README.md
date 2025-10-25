@@ -190,7 +190,7 @@ black app.py
 
 ## 📞 Soporte
 
-- **Email**: soporte@tuempresa.com
+- **Email**: danielvdmlfiis@gmail.com
 - **Issues**: GitHub Issues
 - **Documentación**: `/docs` endpoint
 
