@@ -43,13 +43,13 @@ def get_genai_client():
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error al conectar con GenAI: {str(e)}")
 
-def extract_invoice_data(pdf_data: bytes):
+def extract_invoice_data(data: bytes,file_type: str) -> dict:
     """Extraer datos de la factura usando GenAI"""
     client = get_genai_client()
-    
+
     msg1_document1 = types.Part.from_bytes(
-        data=pdf_data,
-        mime_type="application/pdf",
+        data=data,
+        mime_type=file_type,
     )
     
     msg1_text1 = types.Part.from_text(text="""Extrai los valores de la factura en un formato json con los valores 
@@ -185,18 +185,18 @@ async def extract_invoice(file: UploadFile = File(...)):
     """
     Extraer información de una factura en formato PDF
     """
-    if file.content_type != "application/pdf":
+    if file.content_type not in ["application/pdf", "image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp"]:
         raise HTTPException(
             status_code=400, 
-            detail="Solo se permiten archivos PDF"
+            detail="Solo se permiten archivos PDF e imágenes (PNG, JPEG, GIF, WEBP, BMP)."
         )
     
     try:
         # Leer el contenido del archivo
-        pdf_data = await file.read()
+        data = await file.read()
         
         # Extraer información de la factura
-        result = extract_invoice_data(pdf_data)
+        result = extract_invoice_data(data,file.content_type)
         
         return JSONResponse(content=result)
         

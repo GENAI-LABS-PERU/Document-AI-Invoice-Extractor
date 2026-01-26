@@ -5,7 +5,7 @@ from google.oauth2 import service_account
 # Ruta a tu archivo JSON de clave de cuenta de servicio
 # ¡ADVERTENCIA! No es seguro incluir esto directamente en el código en producción.
 # Se prefiere usar la variable de entorno GOOGLE_APPLICATION_CREDENTIALS o las ADC.
-KEY_FILE_PATH = "/mnt/projects/document_ai_invoices/n8n-codlan-68f87dfac85f.json"
+KEY_FILE_PATH = "/mnt/projects/document_ai_invoices/service-account.json"
 
 def process_document_with_explicit_credentials(
     project_id: str,
@@ -35,7 +35,9 @@ def process_document_with_explicit_credentials(
     print("Procesamiento completado.")
 
     document = result.document
-    print(f"Texto completo del documento:\n{document.text[:500]}...")
+    print(f"Texto completo del documento:\n{document.text}...")
+
+    print(document.document_layout)
 
     if document.entities:
         print("\nEntidades extraídas:")
@@ -48,13 +50,13 @@ if __name__ == "__main__":
     YOUR_PROJECT_ID = "391642024293"
     YOUR_LOCATION = "us"
     YOUR_PROCESSOR_ID = "5ea9479cd7e68dd9"
-    YOUR_FILE_PATH = "/mnt/projects/document_ai_invoices/PDF-DOC-E001-956810067693111.pdf" # Reemplaza con la ruta a tu archivo
-    YOUR_MIME_TYPE = "application/pdf"
+    YOUR_FILE_PATH = "/mnt/projects/document_ai_invoices/data/IMG_20251023_194913.jpg" # Reemplaza con la ruta a tu archivo
+    YOUR_MIME_TYPE = "image/jpeg"
 
     # Define la ruta a tu archivo JSON de clave de cuenta de servicio
     # ¡IMPORTANTE! Reemplaza esto con la ruta real de tu clave JSON.
     # Si estás en producción, considera alternativas más seguras como las ADC o el metadata server.
-    SERVICE_ACCOUNT_KEY_FILE = "/mnt/projects/document_ai_invoices/n8n-codlan-68f87dfac85f.json"
+    SERVICE_ACCOUNT_KEY_FILE = "/mnt/projects/document_ai_invoices/service-account.json"
 
     if not os.path.exists(YOUR_FILE_PATH):
         print(f"Error: El archivo '{YOUR_FILE_PATH}' no se encontró.")
